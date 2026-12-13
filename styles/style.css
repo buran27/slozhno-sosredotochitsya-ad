@@ -1,11 +1,7 @@
 .page {
   color: var(--text-color);
-  background-color: var(--background-color);
+  background: var(--background-color) var(--background-image) center / cover fixed;
   font: 18px/1.3 'IBM Plex mono', monospace;
-}
-
-.header {
-  background: var(--background-image) center / cover no-repeat;
 }
 
 .cover {
@@ -189,6 +185,7 @@
   place-items: center;
   grid-template-rows: 1fr;
   margin-block-start: 50px;
+  background-color: var(--background-color);
 }
 
 .footer .page-title {
@@ -227,8 +224,13 @@
   }
 
   .section {
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     margin-block-start: 80px;
+  }
+
+  .section > .articles-list,
+  .section > div {
+    grid-column: span 2;
   }
 
   .section-what,
@@ -270,10 +272,6 @@
 
   .header__theme-menu-list {
     flex-direction: row;
-  }
-
-  .header__title {
-    align-self: end;
   }
 
   .section-what__articles-list {
